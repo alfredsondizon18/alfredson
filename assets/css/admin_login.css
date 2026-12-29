@@ -1,0 +1,604 @@
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --black: #111111;
+    --white: #ffffff;
+    --gray: #777777;
+    --border: #e7e7e7;
+    --light: #f7f7f7;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #f4f4f2;
+    color: var(--black);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.dna-background {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: .95;
+}
+
+.auth-wrapper {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+
+.auth-wrapper {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* =========================
+   LEFT BRAND PANEL
+========================= */
+
+.brand-panel {
+    background: var(--black);
+    color: var(--white);
+    padding: 44px clamp(42px, 5vw, 72px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    text-align: left;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 86% 100%, 0 100%);
+}
+
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: rgba(17, 17, 17, .08);
+    pointer-events: none;
+}
+
+.brand-panel > * {
+    position: relative;
+    z-index: 2;
+}
+
+.brand-logo {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.brand-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    transform: translateX(-18px);
+}
+
+.brand-content p {
+    margin-inline: 0;
+}
+
+.brand-logo img {
+    width: 38px;
+    height: 38px;
+    display: block;
+    object-fit: contain;
+    clip-path: circle(43% at 50% 50%);
+}
+
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 460px;
+    margin: auto 0;
+}
+
+.eyebrow,
+.form-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.eyebrow {
+    color: #999999;
+}
+
+.brand-content h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 4.2vw, 62px);
+    font-weight: 700;
+    line-height: 1.13;
+    letter-spacing: -3px;
+    margin: 25px 0;
+}
+
+.brand-content h1 span {
+    color: #777777;
+}
+
+.brand-content p {
+    max-width: 390px;
+    color: #999999;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.brand-footer {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #777777;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================
+   RIGHT FORM PANEL
+========================= */
+
+.form-panel {
+    padding: 44px clamp(52px, 7vw, 104px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    background: rgba(248, 248, 246, .76);
+    clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+    margin: auto;
+    position: relative;
+    top: -72px;
+}
+
+.login-heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.mobile-logo {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    margin: 14px auto 20px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.mobile-logo img {
+    width: 68px;
+    height: 68px;
+    display: block;
+    object-fit: contain;
+    clip-path: circle(43% at 50% 50%);
+    filter: drop-shadow(0 10px 14px rgba(17, 17, 17, .18));
+}
+
+.form-label {
+    color: #888888;
+    font-size: 10px;
+}
+
+.login-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(34px, 3.5vw, 40px);
+    font-weight: 700;
+    letter-spacing: -1.8px;
+    margin: 15px 0 8px;
+}
+
+.login-heading p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* =========================
+   INPUT FIELDS
+========================= */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group > label,
+.password-heading label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 11px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 54px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--light);
+    padding: 0 16px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.form-group input:focus {
+    background: var(--white);
+    border-color: var(--black);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+}
+
+.form-group input[aria-invalid="true"] {
+    background: #fffafa;
+    border-color: #c0392b;
+}
+
+.form-group input::placeholder {
+    color: #aaaaaa;
+}
+
+/* =========================
+   PASSWORD
+========================= */
+
+.password-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.forgot-link {
+    color: var(--black);
+    font-size: 12px;
+    text-decoration: none;
+    margin-bottom: 11px;
+}
+
+.forgot-link:hover,
+.signup-text a:hover {
+    text-decoration: underline;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 70px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+}
+
+/* =========================
+   REMEMBER ME
+========================= */
+
+.remember-row {
+    margin: 5px 0 25px;
+}
+
+.remember-label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #666666;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.remember-label input {
+    accent-color: var(--black);
+    width: 14px;
+    height: 14px;
+}
+
+/* =========================
+   LOGIN BUTTON
+========================= */
+
+.login-button {
+    width: 100%;
+    height: 54px;
+    padding: 0 20px;
+    background: var(--black);
+    color: var(--white);
+    border: 1px solid var(--black);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 4px;
+    transition: 0.3s ease;
+}
+
+.login-button:hover {
+    background: #333333;
+}
+
+.arrow {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.login-button:hover .arrow {
+    transform: translateX(5px);
+}
+
+
+/* =========================
+   FOOTER CONTENT
+========================= */
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 35px 0 25px;
+}
+
+.form-divider span {
+    width: 22px;
+    height: 1px;
+    background: var(--border);
+    transform: rotate(-35deg);
+    transform-origin: center;
+}
+
+.form-divider p {
+    font-size: 9px;
+    color: #999999;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.signup-text {
+    text-align: center;
+    font-size: 13px;
+    color: var(--gray);
+}
+
+.signup-text a {
+    color: var(--black);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 3px;
+}
+
+.bottom-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 9px;
+    color: #999999;
+    letter-spacing: 1px;
+    margin-top: 28px;
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message {
+    font-size: 12px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.message.error {
+    color: #c0392b;
+}
+
+.message.success {
+    color: #267a45;
+}
+
+/* =========================
+   ANIMATION
+========================= */
+
+.brand-content,
+.login-container {
+    animation: fadeUp 0.8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 900px) {
+
+    .brand-panel {
+        padding: 40px;
+        clip-path: polygon(0 0, 100% 0, 84% 100%, 0 100%);
+    }
+
+    .form-panel {
+        padding: 40px;
+        clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .brand-content h1 {
+        font-size: 48px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .auth-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .brand-panel {
+        display: none;
+    }
+
+    .form-panel {
+        min-height: 100vh;
+        padding: 28px 24px;
+        clip-path: none;
+        margin-left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, .82);
+    }
+
+    .mobile-logo {
+        width: 68px;
+        height: 68px;
+        margin: 10px auto 18px;
+    }
+
+    .mobile-logo img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .login-container {
+        margin: auto;
+        padding-top: 32px;
+        position: relative;
+        top: -30px;
+    }
+
+    .login-heading h2 {
+        font-size: 32px;
+    }
+
+    .bottom-note {
+        margin-top: 30px;
+    }
+
+}
+
+
+/* LOGIN ERROR MESSAGE */
+
+.login-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 13px 15px;
+
+    margin: -20px 0 22px;
+
+    border-radius: 6px;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+
+    animation: alertFade 0.3s ease;
+}
+
+.error-alert {
+    background: #fff1f0;
+    border: 1px solid #ffd4d1;
+    color: #c0392b;
+}
+
+.alert-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #c0392b;
+    border-radius: 50%;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.alert-text {
+    line-height: 1.5;
+}
+
+@keyframes alertFade {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

@@ -1,0 +1,50 @@
+# ALFREDSON DIZON — PORTFOLIO KNOWLEDGE BASE
+
+## 1. Personal Information
+Name: Alfredson Dizon
+Profession: Aspiring Web Developer
+Background: IT Graduate
+Location: Philippines
+
+## 2. Education
+Course: [Your Course]
+School: [Your School]
+Campus: [Your Campus]
+Year Graduated: [Your Graduation Year]
+
+## 3. Technical Skills
+- HTML — Web page structure
+- CSS — Website styling and responsive layouts
+- JavaScript — Website interactivity
+- PHP — Server-side programming
+- MySQL — Database management
+- Laravel — PHP web application framework
+- Bootstrap — Responsive web design framework
+
+## 4. Projects
+
+### FloodWatch
+Description: Community flood monitoring system.
+Technologies: PHP and MySQL.
+
+### Student Portal
+Description: Student authentication interface.
+Technologies: Laravel and MySQL.
+
+### University Website
+Description: Responsive institutional landing page.
+Technologies: HTML, CSS, and JavaScript.
+
+### Personal Portfolio
+Description: Personal website showcasing Alfredson's background, skills, and projects.
+
+## 5. Interests
+- Web development
+- Learning new technologies
+- Website design and development
+- Building practical applications
+
+## 6. Contact Information
+Email: [Your Email]
+GitHub: [Your GitHub Profile]
+LinkedIn: [Your LinkedIn Profile]
